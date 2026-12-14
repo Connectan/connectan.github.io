@@ -14,7 +14,7 @@ window.SITE = {
   // name: 表示する名前 / url: プロフィールのURL / id: コピー用ID / qr: QRコード画像
   // url があって id が無いものはタップで直接ページへ飛ぶ（QR は横の QR ボタンで出る）
   links: {
-    x:        { name: "こねくたん", url: "https://x.com/tooru_is_god" },
+    x:        { name: "こねくたん", url: "https://x.com/connectan_jp" },
     bilibili: { name: "こねくたん", url: "https://space.bilibili.com/3707066189351164", qr: "/images/qr/bilibili.jpg" },
     discord:  { name: "こねくたん", id: "damageinc.0807", url: "" },   // id: ユーザー名 / url: サーバー招待リンクなど
     wechat:   { name: "こねくたん", id: "toru_is_god", qr: "/images/qr/wechat.jpg" },
