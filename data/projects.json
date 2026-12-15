@@ -1,5 +1,56 @@
 [
   {
+    "id": "nothing-key-mapper",
+    "name": "NothingKeyMapper",
+    "status": "wip",
+    "public": true,
+    "date": "2026-12-15",
+    "repo": "https://github.com/Connectan/NothingKeyMapper",
+    "page": "",
+    "desc": "Nothing Phone の Essential Key や Glyph Matrix ボタンに好きな操作を割り当て、日本版の強制シャッター音も消すアプリ（Shizuku 使用）。",
+    "tags": [
+      "Android",
+      "Kotlin",
+      "Nothing"
+    ]
+  },
+  {
+    "id": "claude-home",
+    "name": "Claude Home",
+    "status": "done",
+    "public": true,
+    "date": "2026-12-14",
+    "repo": "https://github.com/Connectan/ClaudeHome",
+    "page": "",
+    "desc": "省電力を最優先にした Android ホームアプリ。再生中の曲やマップ案内をカメラ位置に出すスカイライトと、画面を動き回るマスコット付き。INTERNET 権限なし。",
+    "tags": [
+      "Android",
+      "Kotlin",
+      "Launcher"
+    ],
+    "version": "v3.0",
+    "download": "https://github.com/Connectan/ClaudeHome/releases/latest",
+    "downloadLabel": "APK"
+  },
+  {
+    "id": "claude-ime",
+    "name": "Claude IME",
+    "status": "done",
+    "public": true,
+    "date": "2026-12-14",
+    "repo": "https://github.com/Connectan/ClaudeIME",
+    "page": "",
+    "desc": "Claude の配色で作った、Google Play Services 非依存の日本語／英語キーボード。Mozc 辞書変換、ピンイン入力、リアルタイム自動翻訳、27 言語の配列に対応。",
+    "tags": [
+      "Android",
+      "Kotlin",
+      "Keyboard"
+    ],
+    "version": "v2.1.0",
+    "download": "https://github.com/Connectan/ClaudeIME/releases/latest",
+    "downloadLabel": "APK"
+  },
+  {
     "id": "lyricbridge",
     "name": "LyricBridge",
     "status": "done",
