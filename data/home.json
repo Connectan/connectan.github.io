@@ -31,7 +31,7 @@
       "id": "follow"
     }
   ],
-  "lineupDate": "2026/11/25",
+  "lineupDate": "2026/12/21",
   "makers": [
     "AQUOS",
     "Xperia",
@@ -57,7 +57,8 @@
     "Huawei": "#cf0a2c",
     "Sony": "#8a8f98",
     "ZTE": "#0a7cff",
-    "Nothing": "#ffffff"
+    "Nothing": "#ffffff",
+    "OPPO": "#076600"
   },
   "devices": [
     {
@@ -229,7 +230,7 @@
     {
       "maker": "vivo",
       "name": "vivo X80 Pro",
-      "status": "active",
+      "status": "retired",
       "note": "",
       "spec": {
         "soc": "Snapdragon 8 Gen 1（Dimensity 9000版もあり）",
@@ -251,6 +252,19 @@
         "camera": "50MP ＋ 50MP 3x ペリスコープ ＋ 50MP 超広角",
         "display": "6.67インチ 1.5K 有機EL 120Hz",
         "point": "背面のドット表示「Glyph Matrix」。光る背面で遊べる。"
+      }
+    },
+    {
+      "maker": "OPPO",
+      "name": "OPPO Find X5 Pro",
+      "status": "active",
+      "note": "",
+      "spec": {
+        "soc": "SnapDragon 8Gen1",
+        "year": "2022",
+        "camera": "メイン&超広角:IMX766",
+        "display": "6.7インチ LTPO2AMOLED",
+        "point": "初代Hasselblad、数少ないMariSilicon機"
       }
     }
   ]
