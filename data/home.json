@@ -71,8 +71,10 @@
       "spec": {
         "soc": "Snapdragon 8+ Gen 1",
         "year": "2022",
-        "camera": "200MP（HP1）＋ 8MP 超広角 ＋ 2MP マクロ",
-        "display": "6.67インチ 有機EL 120Hz",
+        "camera": "メイン：200MP HP1\n超広角：8MP\nマクロ：2MP\nイン：20MP",
+        "display": "6.67インチ 2712×1220 有機EL\n最大120Hz",
+        "battery": "5000mAh\n有線120W",
+        "body": "約205g・163.1×75.9×8.6mm\nIP53",
         "point": "2億画素カメラと120W急速充電。"
       }
     },
@@ -86,8 +88,10 @@
       "spec": {
         "soc": "Snapdragon 7 Gen 1",
         "year": "2023",
-        "camera": "50MP ＋ 2MP 深度",
-        "display": "メイン 6.9インチ 有機EL / サブ 1.43インチ",
+        "camera": "メイン：50MP\n深度：2MP\nイン：16MP",
+        "display": "メイン：6.9インチ 2790×1188 有機EL\nサブ：1.43インチ 466×466（丸型）",
+        "battery": "4310mAh\n有線33W",
+        "body": "約214g・幅76mm\n厚さ 開7.3mm／閉15.5mm・IP42",
         "point": "とにかく安く買える縦折り。"
       }
     },
@@ -100,8 +104,10 @@
       "spec": {
         "soc": "Snapdragon 888+",
         "year": "2021",
-        "camera": "50MP（GN1）＋ 48MP 超広角（ジンバル）＋ 12MP 2x ＋ 8MP 5x ペリスコープ（ZEISS）",
-        "display": "6.78インチ 2K 有機EL LTPO 120Hz",
+        "camera": "メイン：50MP GN1（F1.57・OIS）\n超広角：48MP IMX598（F2.2・ジンバル）\nポートレート：12MP IMX663（F1.6・OIS）\nペリスコープ：8MP（光学5倍・OIS）\nイン：32MP\nZEISS T*コーティング／V1チップ",
+        "display": "6.78インチ 3200×1440 LTPO 有機EL\n最大120Hz",
+        "battery": "4500mAh\n有線55W／ワイヤレス50W",
+        "body": "約209g・164.5×75.2×8.9mm\nIP68",
         "point": "ZEISS T* とジンバル超広角。全部入りの沼の入口。"
       }
     },
@@ -113,8 +119,10 @@
       "spec": {
         "soc": "MediaTek Dimensity 9300+",
         "year": "2024",
-        "camera": "50MP（LYT-600）＋ 8MP 超広角",
-        "display": "6.78インチ 1.5K 有機EL 144Hz",
+        "camera": "メイン：50MP LYT-600（OIS）\n超広角：8MP\nイン：16MP",
+        "display": "6.78インチ 2800×1260 有機EL\n最大144Hz",
+        "battery": "6400mAh\n有線80W",
+        "body": "約196g・163.7×75.9×8.0mm\nIP64",
         "point": "フラッグシップSoC＋6400mAhを格安で。コスパの暴力。"
       }
     },
@@ -126,8 +134,10 @@
       "spec": {
         "soc": "Snapdragon 8+ Gen 1",
         "year": "2023",
-        "camera": "108MP（HM6）＋ 2MP 深度",
-        "display": "6.78インチ 1.5K 曲面有機EL 120Hz",
+        "camera": "メイン：108MP HM6\n深度：2MP\nイン：8MP",
+        "display": "6.78インチ 2652×1220 曲面有機EL\n最大120Hz",
+        "battery": "5800mAh\n有線35W",
+        "body": "約192g・163.6×75.5×8.0mm",
         "point": "5800mAhで厚さ約7.98mm。物理的バグ。"
       }
     },
@@ -140,8 +150,10 @@
       "spec": {
         "soc": "Snapdragon 8+ Gen 1",
         "year": "2022",
-        "camera": "50MP（IMX766）＋ 13MP 超広角 ＋ 8MP 2x 望遠（Leica）",
-        "display": "メイン 8.02インチ / カバー 6.56インチ",
+        "camera": "メイン：50MP IMX766\n超広角：13MP\n望遠：8MP（2倍）\nイン：20MP\nLeica監修",
+        "display": "メイン：8.02インチ 2160×1914\nカバー：6.56インチ 2520×1080\n有機EL 最大120Hz",
+        "battery": "4500mAh\n有線67W",
+        "body": "約262g\n厚さ 開5.4mm／閉11.2mm",
         "point": "開いて5.4mm。当時最薄クラスの横折り。"
       }
     },
@@ -153,8 +165,10 @@
       "spec": {
         "soc": "Snapdragon 8 Gen 3",
         "year": "2023",
-        "camera": "50MP（LYT-808）＋ 50MP 3x ペリスコープ（IMX890）＋ 8MP 超広角",
-        "display": "6.78インチ 1.5K 有機EL 144Hz",
+        "camera": "メイン：50MP LYT-808\nペリスコープ：50MP IMX890（3倍）\n超広角：8MP\nイン：32MP",
+        "display": "6.78インチ 2780×1264 有機EL\n最大144Hz",
+        "battery": "5400mAh\n有線100W／ワイヤレス50W",
+        "body": "約218g・161.7×75.1×9.2mm\nIP64",
         "point": "8 Gen 3 にペリスコープ望遠まで載せた価格破壊。"
       }
     },
@@ -167,8 +181,10 @@
       "spec": {
         "soc": "Snapdragon 8 Gen 2",
         "year": "2023",
-        "camera": "48MP（Exmor T for mobile）＋ 12MP 超広角 ＋ 12MP 光学ズーム望遠（85–125mm）",
-        "display": "6.5インチ 4K 有機EL 120Hz（21:9）",
+        "camera": "メイン：48MP（Exmor T for mobile）\n超広角：12MP\n望遠：12MP（85–125mm 光学ズーム）\nイン：12MP",
+        "display": "6.5インチ 3840×1644 有機EL（21:9）\n最大120Hz",
+        "battery": "5000mAh\n有線30W／ワイヤレス充電対応",
+        "body": "約187g・165×71×8.3mm\nIP65/68",
         "point": "Exmor T と光学ズーム。イヤホンジャックもSDも残ってる。"
       }
     },
@@ -181,8 +197,10 @@
       "spec": {
         "soc": "Snapdragon 888 4G",
         "year": "2022",
-        "camera": "50MP ＋ 13MP 超広角 ＋ 8MP 3x 望遠",
-        "display": "7.8インチ 外折り有機EL（閉じて6.5インチ）",
+        "camera": "メイン：50MP\n超広角：13MP\n望遠：8MP（3倍）\nイン：10.7MP",
+        "display": "開：7.8インチ 2480×2200\n閉：6.5インチ 2480×1176\n外折り有機EL 最大120Hz",
+        "battery": "4600mAh\n有線66W",
+        "body": "約255g・156.5×75.5×11.1mm（閉）\n開いた厚さ5.4mm",
         "point": "外折りで折り目がほぼ見えない大画面。"
       }
     },
@@ -196,9 +214,11 @@
       "spec": {
         "soc": "Snapdragon 8 Gen 3",
         "year": "2024",
-        "camera": "50MP ＋ 40MP 超広角 ＋ 50MP 3.5x ペリスコープ",
-        "display": "メイン 7.92インチ / カバー 6.43インチ",
-        "point": "閉じて9.2mm・226g。普通のスマホ並みに薄い横折り。"
+        "camera": "メイン：50MP\n超広角：40MP\nペリスコープ：50MP（3.5倍）\nイン：20MP（内側・外側）",
+        "display": "メイン：7.92インチ 2344×2156\nカバー：6.43インチ 2376×1060\nLTPO 有機EL 最大120Hz",
+        "battery": "5150mAh\n有線66W／ワイヤレス50W",
+        "body": "本体色：グリーン\n約230g・厚さ 開4.4mm／閉9.3mm\nIPX8",
+        "point": "閉じて9.3mm・約230g。普通のスマホ並みに薄い横折り。"
       }
     },
     {
@@ -209,8 +229,10 @@
       "spec": {
         "soc": "Snapdragon 8 Gen 2",
         "year": "2023",
-        "camera": "1インチ 50MP（IMX989・可変絞り）＋ 50MP 超広角 ＋ 50MP 3.2x ＋ 50MP 5x（Leica）",
-        "display": "6.73インチ 2K 有機EL 120Hz",
+        "camera": "メイン：50MP IMX989 1型（F1.9／F4.0）\n超広角：50MP\n望遠：50MP（3.2倍）\n望遠：50MP（5倍）\nイン：32MP\nLeica共同開発",
+        "display": "6.73インチ 3200×1440 有機EL\n最大120Hz",
+        "battery": "5000mAh\n有線90W／ワイヤレス50W",
+        "body": "約227g・163.2×74.6×9.1mm\nIP68",
         "point": "1インチ＋50MP×4のLeica。カメラ機の到達点。"
       }
     },
@@ -222,8 +244,10 @@
       "spec": {
         "soc": "Snapdragon 8+ Gen 1 4G",
         "year": "2022",
-        "camera": "50MP 可変絞り（XMAGE）＋ 13MP 超広角 ＋ 64MP 3.5x ペリスコープ",
-        "display": "6.74インチ 曲面有機EL 120Hz",
+        "camera": "メイン：50MP（F1.4–F4.0 可変絞り）\n超広角：13MP\nペリスコープ：64MP（3.5倍）\nイン：13MP\nXMAGE",
+        "display": "6.74インチ 2616×1212 曲面有機EL\n最大120Hz",
+        "battery": "4700mAh\n有線66W／ワイヤレス50W",
+        "body": "ガラス約209g／レザー約205g\n162.1×75.5×8.5mm・IP68",
         "point": "10段階の可変絞り。XMAGE の空気感。"
       }
     },
@@ -235,8 +259,10 @@
       "spec": {
         "soc": "Snapdragon 8 Gen 1（Dimensity 9000版もあり）",
         "year": "2022",
-        "camera": "50MP（GNV）＋ 48MP 超広角 ＋ 12MP 2x ジンバル ＋ 8MP 5x ペリスコープ（ZEISS）",
-        "display": "6.78インチ 2K 有機EL LTPO 120Hz",
+        "camera": "メイン：50MP GNV（F1.57）\n超広角：48MP（F2.2）\nポートレート：12MP（F1.85・2倍・ジンバル）\nペリスコープ：8MP（F3.4・光学5倍）\nイン：32MP\nZEISS／V1+チップ",
+        "display": "6.78インチ 3200×1440 LTPO 有機EL\n最大120Hz",
+        "battery": "4700mAh\n有線80W／ワイヤレス50W",
+        "body": "約219g・164.6×75.3×9.1mm\nIP68",
         "point": "V1+ チップと ZEISS の4眼。夜景が強い。"
       }
     },
@@ -249,8 +275,10 @@
       "spec": {
         "soc": "Snapdragon 8s Gen 4",
         "year": "2025",
-        "camera": "50MP ＋ 50MP 3x ペリスコープ ＋ 50MP 超広角",
-        "display": "6.67インチ 1.5K 有機EL 120Hz",
+        "camera": "メイン：50MP（OIS）\nペリスコープ：50MP（3倍・OIS）\n超広角：50MP\nイン：50MP",
+        "display": "6.67インチ 2800×1260 有機EL\n最大120Hz",
+        "battery": "5150mAh\n有線65W／ワイヤレス15W",
+        "body": "約218g・160.6×75.6×9.0mm\nIP68",
         "point": "背面のドット表示「Glyph Matrix」。光る背面で遊べる。"
       }
     },
