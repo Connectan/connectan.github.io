@@ -36,6 +36,7 @@
   .gh-card b, .gh-card small { display: block; }
   .gh-card b { font-size: 15px; }
   .gh-card small { margin-top: 2px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .prose rt { font-size: .55em; user-select: none; }
   .prose img + em, .prose p > img:only-child + br + em { display: block; text-align: center; font-size: 13px; color: var(--muted); font-style: normal; }
 </style>
 </head>
@@ -152,6 +153,27 @@
       .then(j => { if (j && j.description) card.querySelector("small").textContent = j.description; })
       .catch(() => {});
   });
+  // ルビ：|親文字《よみ》（｜でも可）。漢字だけなら 漢字《かんじ》 と書くだけでも OK
+  const RE_RUBY = /[|｜]([^|｜《》\n]+)《([^《》\n]+)》|([\u3400-\u9fff々]+)《([ぁ-ゖァ-ヺー]+)》/g;
+  const rubyWalker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT), rubyTexts = [];
+  while (rubyWalker.nextNode()) {
+    const n = rubyWalker.currentNode;
+    if (n.data.includes("《") && !n.parentElement.closest("code, pre, script")) rubyTexts.push(n);
+  }
+  rubyTexts.forEach(n => {
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    for (const m of n.data.matchAll(RE_RUBY)) {
+      const ruby = document.createElement("ruby"), rt = document.createElement("rt");
+      rt.textContent = m[2] || m[4];
+      ruby.append(m[1] || m[3], rt);
+      frag.append(n.data.slice(last, m.index), ruby);
+      last = m.index + m[0].length;
+    }
+    if (!last) return;
+    frag.append(n.data.slice(last));
+    n.replaceWith(frag);
+  });
   // 文章の中にそのまま書いた URL もリンクにする
   const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT), texts = [];
   while (walker.nextNode()) {
@@ -183,7 +205,9 @@
     hs.forEach((h, i) => { h.id = "h-" + (i + 1); });
     let html = `<b>${UI.esc(UI.T("post.toc"))}</b><ol>`, inSub = false;
     hs.forEach((h, i) => {
-      const a = `<a href="#${h.id}">${UI.esc(h.textContent)}</a>`;
+      const plain = h.cloneNode(true);
+      plain.querySelectorAll("rt").forEach(rt => rt.remove());   // 目次にはルビの読みを入れない
+      const a = `<a href="#${h.id}">${UI.esc(plain.textContent)}</a>`;
       if (h.tagName === "H3") {
         if (!inSub) { html += i === 0 ? "<li><ol>" : "<ol>"; inSub = true; }
         html += `<li>${a}</li>`;
