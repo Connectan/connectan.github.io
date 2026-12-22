@@ -1,5 +1,23 @@
 [
   {
+    "id": "multishare",
+    "name": "MultiShare",
+    "status": "done",
+    "public": true,
+    "date": "2026-12-22",
+    "repo": "https://github.com/Connectan/MultiShare",
+    "page": "",
+    "desc": "メーカーの違うスマホ同士で、ペアリングなしに写真やファイルを送るアプリ。iPhone などはブラウザから利用。Ver1.0 のため、まだバグがあるかもしれません。",
+    "tags": [
+      "Android",
+      "Java",
+      "File Transfer"
+    ],
+    "version": "v1.0",
+    "download": "https://github.com/Connectan/MultiShare/releases/latest",
+    "downloadLabel": "APK"
+  },
+  {
     "id": "nothing-key-mapper",
     "name": "NothingKeyMapper",
     "status": "done",
