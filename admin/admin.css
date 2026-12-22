@@ -101,6 +101,8 @@ body.editing .admin { padding-bottom: 200px; }
 .toastui-editor-main, .toastui-editor-ww-container, .toastui-editor-md-container { background: transparent !important; }
 .toastui-editor-contents { font-family: "Zen Kaku Gothic New", "Noto Sans SC", sans-serif !important; font-size: 16.5px !important; line-height: 1.95 !important; }
 .toastui-editor-contents p { margin: 0 0 .6em !important; }
+/* minHeight の指定が効かないので、本文の入力欄の高さはここで確保する */
+#editor .ProseMirror { min-height: 50vh; }
 .toastui-editor-contents img { border-radius: 12px; max-width: 100%; }
 .toastui-editor-mode-switch { background: transparent !important; border: 0 !important; }
 .toastui-editor-popup { z-index: 60 !important; }

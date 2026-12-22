@@ -510,9 +510,27 @@ function makeEditor() {
   $("editor").addEventListener("keydown", e => {
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "z" && !canUndo()) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+  ["keyup", "input", "compositionend", "paste"].forEach(ev => $("editor").addEventListener(ev, keepCaretVisible));
   // 書式ツールバー（画像・太字など）を画面下の操作バーへ移す → スクロールしても常に手元にある
   const tb = document.querySelector("#editor .toastui-editor-toolbar");
   if (tb) { $("dockTools").appendChild(tb); dispatchEvent(new Event("resize")); }
+}
+
+/* ---- カーソル行を常に見える位置に保つ ---- */
+function keepCaretVisible() {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const sel = getSelection();
+    if (!sel.rangeCount || !$("editor").contains(sel.focusNode)) return;
+    let r = sel.getRangeAt(0).getBoundingClientRect();
+    if (!r.height) {   // 空行はカーソルの位置が取れないので、その行の要素で測る
+      const n = sel.focusNode.nodeType === 1 ? (sel.focusNode.childNodes[sel.focusOffset] || sel.focusNode) : sel.focusNode.parentNode;
+      if (!n.getBoundingClientRect) return;
+      r = n.getBoundingClientRect();
+    }
+    const vv = window.visualViewport;
+    const bottom = Math.min(document.querySelector(".ebar").getBoundingClientRect().top, vv ? vv.offsetTop + vv.height : innerHeight) - 24;
+    if (r.bottom > bottom) scrollBy({ top: r.bottom - bottom, behavior: "instant" });
+  }));
 }
 
 /* ---- 戻す / 進む ---- */
@@ -1417,6 +1435,7 @@ function openDevForm(i) {
   $("dRegion").value = d.region || ""; $("dNote").value = d.note || ""; $("dChapter").value = d.chapter || "";
   $("dFold").setAttribute("aria-pressed", String(!!d.fold)); $("dGiteki").setAttribute("aria-pressed", String(!!d.giteki));
   $("dSoc").value = s.soc || ""; $("dYear").value = s.year || ""; $("dCamera").value = s.camera || ""; $("dDisplay").value = s.display || ""; $("dPoint").value = s.point || "";
+  $("dBattery").value = s.battery || ""; $("dBody").value = s.body || "";
   $("dDel").hidden = i == null;
   $("devForm").hidden = false; $("dMaker").focus();
   $("devForm").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1438,7 +1457,7 @@ $("dOk").onclick = () => {
   Object.entries(opt).forEach(([k, v]) => { if (v || k === "note") d[k] = v; else delete d[k]; });
   if (togOn("dFold")) d.fold = true; else delete d.fold;
   if (togOn("dGiteki")) d.giteki = true; else delete d.giteki;
-  const spec = { soc: $("dSoc").value.trim(), year: $("dYear").value.trim(), camera: $("dCamera").value.trim(), display: $("dDisplay").value.trim(), point: $("dPoint").value.trim() };
+  const spec = { soc: $("dSoc").value.trim(), year: $("dYear").value.trim(), camera: $("dCamera").value.trim(), display: $("dDisplay").value.trim(), point: $("dPoint").value.trim(), battery: $("dBattery").value.trim(), body: $("dBody").value.trim() };
   Object.keys(spec).forEach(k => { if (!spec[k]) delete spec[k]; });
   if (Object.keys(spec).length) d.spec = spec; else delete d.spec;
   if (d.status === "main") homeData.devices.forEach(x => { if (x !== old && x.status === "main") x.status = "active"; });

@@ -163,9 +163,11 @@
           <div class="field">SoC<input type="text" id="dSoc"></div>
           <div class="field">発売年<input type="text" id="dYear" placeholder="2025"></div>
         </div>
-        <div class="field">カメラ<input type="text" id="dCamera"></div>
-        <div class="field">ディスプレイ<input type="text" id="dDisplay"></div>
-        <div class="field">ひとこと<input type="text" id="dPoint"></div>
+        <div class="field">カメラ（改行できます）<textarea id="dCamera" rows="4"></textarea></div>
+        <div class="field">ディスプレイ（改行できます）<textarea id="dDisplay" rows="2"></textarea></div>
+        <div class="field">バッテリー・充電<textarea id="dBattery" rows="2"></textarea></div>
+        <div class="field">本体（重さ・サイズ・防水など）<textarea id="dBody" rows="2"></textarea></div>
+        <div class="field">ひとこと<textarea id="dPoint" rows="2"></textarea></div>
       </details>
       <div class="row">
         <button class="btn danger" id="dDel" hidden>削除</button>
@@ -402,6 +404,7 @@
 
 <div class="dropmask" id="dropmask" hidden><div>ここにドロップして画像を挿入</div></div>
 
+<script src="/i18n.js"></script>
 <script src="/data.js"></script>
 <script src="/common.js"></script>
 <script src="https://uicdn.toast.com/editor/3.2.2/toastui-editor-all.min.js"></script>
