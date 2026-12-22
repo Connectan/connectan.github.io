@@ -260,10 +260,12 @@
       "status": "active",
       "note": "",
       "spec": {
-        "soc": "SnapDragon 8Gen1",
+        "soc": "Snapdragon 8 Gen 1 ＋ MariSilicon X",
         "year": "2022",
-        "camera": "メイン&超広角:IMX766",
-        "display": "6.7インチ LTPO2AMOLED",
+        "camera": "メイン：50MP IMX766（F1.7・5軸OIS）\n超広角：50MP IMX766（F2.2）\n望遠：13MP（光学2倍）\nイン：32MP IMX709\nHasselblad共同開発の色づくり",
+        "display": "6.7インチ 3216×1440 LTPO2 AMOLED\n最大120Hz",
+        "battery": "5000mAh\n有線80W SuperVOOC／ワイヤレス50W AirVOOC",
+        "body": "約218g・163.7×73.9×8.5mm\nセラミック背面・IP68",
         "point": "初代Hasselblad、数少ないMariSilicon機"
       }
     }

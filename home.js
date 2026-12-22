@@ -228,7 +228,7 @@ document.addEventListener("click", e => {
       ${d.giteki ? `<span class="badge">${T("spec.giteki")}</span>` : ""}${d.fold ? `<span class="badge b-fold">Foldable</span>` : ""}</div>
     <div class="sp-name">${esc(d.name)}</div>
     <div class="sp-rows">
-      ${row("SoC", I.spec(s.soc))}${row(T("spec.year"), s.year && T("spec.yearV", { y: s.year }))}${row(T("spec.camera"), I.spec(s.camera))}${row(T("spec.display"), I.spec(s.display))}
+      ${row("SoC", I.spec(s.soc))}${row(T("spec.year"), s.year && T("spec.yearV", { y: s.year }))}${row(T("spec.camera"), I.spec(s.camera))}${row(T("spec.display"), I.spec(s.display))}${row(T("spec.battery"), I.spec(s.battery))}${row(T("spec.body"), I.spec(s.body))}
     </div>
     ${s.point ? `<div class="sp-point"><span>${T("spec.point")}</span>${esc(tx(s.point))}</div>` : ""}
     <div class="m-btns"><button class="pill glass" id="spClose">${T("m.close")}</button></div>`;
