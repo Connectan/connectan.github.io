@@ -31,6 +31,11 @@
   .embed.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 14px; }
   .embed.sp { width: 100%; }
   .embed.sp iframe { width: 100%; border: 0; border-radius: 12px; }
+  .gh-card { display: flex; align-items: center; gap: 14px; margin: 1.4em 0; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+  .gh-card svg { flex: none; width: 32px; height: 32px; fill: currentColor; }
+  .gh-card b, .gh-card small { display: block; }
+  .gh-card b { font-size: 15px; }
+  .gh-card small { margin-top: 2px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
   .prose img + em, .prose p > img:only-child + br + em { display: block; text-align: center; font-size: 13px; color: var(--muted); font-style: normal; }
 </style>
 </head>
@@ -76,15 +81,21 @@
     note.innerHTML = `${UI.esc(I.t("post.jaNote"))}<a href="https://translate.google.com/translate?sl=ja&tl=${encodeURIComponent(I.lang)}&u=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">${UI.esc(I.t("post.translate"))} →</a>`;
     prose.parentNode.insertBefore(note, prose);
   }
-  // 記事に URL だけを書いた行を、プレビュー（埋め込み）に変える：X（ツイート）/ YouTube / BiliBili / Spotify
+  // 記事に URL だけを書いた行を、プレビュー（埋め込み）に変える：X（ツイート）/ YouTube / BiliBili / Spotify / GitHub（リポジトリ）
   // 前後に文章がくっついていても（空行なしで改行しただけでも）、URL だけの行なら埋め込みになる
   let needX = false;
   const RE_X = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:i\/web|i|\w+)\/status(?:es)?\/(\d+)/;
   const RE_YT = /^https?:\/\/(?:www\.|m\.|music\.)?(?:youtube\.com\/(?:watch\?(?:\S*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/;
   const RE_BILI = /^https?:\/\/(?:www\.|m\.)?bilibili\.com\/video\/(BV[0-9A-Za-z]{10}|av\d+)/i;
   const RE_SPOTIFY = /^https?:\/\/open\.spotify\.com\/(?:intl-[\w-]+\/)?(track|album|playlist|episode|show|artist)\/([0-9A-Za-z]{22})/;
+  const RE_GH = /^https?:\/\/(?:www\.)?github\.com\/([\w-]+)\/([\w.-]+?)(?:\.git)?\/?$/;
+  const GH_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
   function embedFor(url) {
     let m;
+    if ((m = url.match(RE_GH))) {
+      const repo = UI.esc(m[1] + "/" + m[2]);
+      return `<a class="gh-card glass" href="https://github.com/${repo}" target="_blank" rel="noopener" data-repo="${repo}">${GH_ICON}<span><b>${repo}</b><small>GitHub</small></span></a>`;
+    }
     if ((m = url.match(RE_X))) {
       needX = true;
       const dark = getComputedStyle(document.documentElement).colorScheme === "dark";
@@ -133,6 +144,29 @@
       o.ns.forEach(n => para.appendChild(n));
     });
     p.replaceWith(frag);
+  });
+  // GitHub カードの説明文はあとから読み込む（取れなければ「GitHub」のまま）
+  prose.querySelectorAll(".gh-card").forEach(card => {
+    fetch("https://api.github.com/repos/" + card.dataset.repo)
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (j && j.description) card.querySelector("small").textContent = j.description; })
+      .catch(() => {});
+  });
+  // 文章の中にそのまま書いた URL もリンクにする
+  const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT), texts = [];
+  while (walker.nextNode()) {
+    const n = walker.currentNode;
+    if (/https?:\/\//.test(n.data) && !n.parentElement.closest("a, code, pre, script, blockquote, .embed")) texts.push(n);
+  }
+  texts.forEach(n => {
+    const frag = document.createDocumentFragment();
+    n.data.split(/(https?:\/\/[A-Za-z0-9\-._~:\/?#\[\]@!$&'()*+,;=%]+)/).forEach((part, i) => {
+      if (!(i % 2)) { frag.append(part); return; }
+      const a = document.createElement("a");
+      a.href = a.textContent = part; a.target = "_blank"; a.rel = "noopener";
+      frag.append(a);
+    });
+    n.replaceWith(frag);
   });
   // X の「埋め込みコード」を貼ったせいで引用（> — 名前 (@id) 日付）になったものも、ツイートの埋め込みに戻す
   prose.querySelectorAll("blockquote").forEach(bq => {
