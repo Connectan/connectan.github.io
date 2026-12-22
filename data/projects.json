@@ -2,9 +2,9 @@
   {
     "id": "nothing-key-mapper",
     "name": "NothingKeyMapper",
-    "status": "wip",
+    "status": "done",
     "public": true,
-    "date": "2026-12-15",
+    "date": "2026-12-22",
     "repo": "https://github.com/Connectan/NothingKeyMapper",
     "page": "",
     "desc": "Nothing Phone の Essential Key や Glyph Matrix ボタンに好きな操作を割り当て、日本版の強制シャッター音も消すアプリ（Shizuku 使用）。",
@@ -12,7 +12,10 @@
       "Android",
       "Kotlin",
       "Nothing"
-    ]
+    ],
+    "version": "v1.3",
+    "download": "https://github.com/Connectan/NothingKeyMapper/releases/latest",
+    "downloadLabel": "APK"
   },
   {
     "id": "claude-home",
