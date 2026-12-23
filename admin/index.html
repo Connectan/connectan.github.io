@@ -345,6 +345,25 @@
     <!-- 画面下に追従するバー -->
     <div class="ebar glass" id="ebar">
       <div id="dockTools"></div>
+    <div class="mbar" id="mbar">
+      <button type="button" data-m="undo">戻す</button>
+      <button type="button" data-m="redo">進む</button>
+      <button type="button" data-m="image">画像</button>
+      <button type="button" data-m="h2">大見出し</button>
+      <button type="button" data-m="h3">小見出し</button>
+      <button type="button" data-m="bold">太字</button>
+      <button type="button" data-m="strike">打消し</button>
+      <button type="button" data-m="quote">引用</button>
+      <button type="button" data-m="ul">箇条書き</button>
+      <button type="button" data-m="ol">番号</button>
+      <button type="button" data-m="hr">区切り</button>
+      <button type="button" data-m="link">リンク</button>
+      <button type="button" data-m="embed">埋め込み</button>
+      <button type="button" data-m="toc">目次</button>
+      <button type="button" data-m="view">サイトで見る</button>
+      <button type="button" data-m="del">削除</button>
+      <input type="file" id="mImage" accept="image/*" hidden>
+    </div>
       <div class="ebar-row">
       <button class="btn" id="backBtn" title="一覧に戻る">←</button>
       <span class="state"><b id="state"></b><small id="stats"></small></span>

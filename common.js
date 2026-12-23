@@ -22,7 +22,6 @@ const NAV = [["About", "#about"], [T("nav.lineup"), "#lineup"], [T("nav.history"
 document.body.insertAdjacentHTML("afterbegin", `
 <div class="wall" aria-hidden="true"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div><div class="blob d"></div></div>
 <div class="grain" aria-hidden="true"></div>
-<div class="cursor-light" id="cursorLight" aria-hidden="true"></div>
 <nav class="top" id="nav"><div class="holder"><div class="bar glass">
   <a class="brand" href="${BASE}">${esc(S.name)}</a>
   <div class="links">${NAV.map(([t, h]) => `<a href="${BASE}${h}" data-sec="${h.slice(1)}">${t}</a>`).join("")}</div>
@@ -145,33 +144,13 @@ function onScroll() {
   navLinks.forEach(a => a.classList.toggle("on", a.dataset.sec === cur));
   scrollHooks.forEach(f => f(vh));
 }
-addEventListener("scroll", onScroll, { passive: true });
+let scrollQueued = false;   // スクロール処理は1フレームに1回だけ
+addEventListener("scroll", () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => { scrollQueued = false; onScroll(); });
+}, { passive: true });
 addEventListener("resize", onScroll);
-
-/* ---------- tilt + glare + cursor light ---------- */
-if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  document.body.classList.add("has-pointer");
-  const cl = $("cursorLight"); let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
-  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; });
-  (function loop() {
-    cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
-    cl.style.transform = `translate(${cx}px, ${cy}px)`;
-    requestAnimationFrame(loop);
-  })();
-  document.addEventListener("pointermove", e => {
-    const el = e.target.closest(".tilt"); if (!el) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--mx", x * 100 + "%"); el.style.setProperty("--my", y * 100 + "%");
-    if (prefs.anim !== "on" || (el.classList.contains("reveal") && !el.classList.contains("in"))) return;
-    const k = el.classList.contains("main") || el.classList.contains("big") ? 4 : 8;
-    el.style.transform = `perspective(900px) rotateX(${(0.5 - y) * k}deg) rotateY(${(x - 0.5) * k}deg)`;
-  });
-  document.addEventListener("pointerout", e => {
-    const el = e.target.closest(".tilt");
-    if (el && !el.contains(e.relatedTarget)) el.style.transform = "";
-  });
-}
 
 /* ---------- floating ball (draggable) ---------- */
 const ball = $("ball");

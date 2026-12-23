@@ -14,6 +14,32 @@
 </head>
 <body data-page="home">
 
+<div id="intro" aria-hidden="true" hidden><b id="introName"></b></div>
+<script src="/data.js"></script>
+<script>
+// 起動アニメ：名前だけを出してから本ページへ（1回の訪問につき1回・タップで飛ばせる）
+(() => {
+  const root = document.documentElement, el = document.getElementById("intro");
+  let prefs = {}, seen = false;
+  try { prefs = JSON.parse(localStorage.getItem("prefs") || "{}"); seen = sessionStorage.getItem("intro") === "1"; } catch (e) {}
+  if (seen || location.hash || prefs.anim === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.remove(); return; }
+  try { sessionStorage.setItem("intro", "1"); } catch (e) {}
+  if (prefs.theme && prefs.theme !== "auto") root.dataset.theme = prefs.theme;
+  const name = (window.SITE && window.SITE.name) || document.title;
+  [...name].forEach((c, i) => { const s = document.createElement("span"); s.textContent = c; s.style.setProperty("--i", i); document.getElementById("introName").appendChild(s); });
+  root.classList.add("intro"); el.hidden = false;
+  let done = false;
+  const go = () => {
+    if (done) return; done = true;
+    el.classList.add("go"); root.classList.remove("intro"); root.classList.add("intro-go");
+    setTimeout(() => { el.remove(); root.classList.remove("intro-go"); }, 600);
+  };
+  el.addEventListener("click", go);
+  const play = () => { if (el.classList.contains("play")) return; el.classList.add("play"); setTimeout(go, 1300); };
+  document.fonts.ready.then(play); setTimeout(play, 500);
+})();
+</script>
+
 <header class="hero wrap" id="top">
   <div class="hello mono">HELLO, WORLD<span class="caret"></span></div>
   <h1 class="name" id="heroName"></h1>
@@ -103,7 +129,6 @@
 <footer class="foot wrap"><div class="inner glass"></div></footer>
 
 <script src="/i18n.js"></script>
-<script src="/data.js"></script>
 <script src="/common.js"></script>
 <script src="/home.js"></script>
 </body>

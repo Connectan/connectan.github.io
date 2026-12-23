@@ -332,4 +332,12 @@ U.reveal($("projects"));
 });
 
 U.reveal();
+
+// PC の2段組み用に、各セクションを「見出し」と「中身」に分ける（スマホでは display: contents で見た目は変わらない）
+document.querySelectorAll("main > section").forEach(sec => {
+  const head = document.createElement("div"), body = document.createElement("div");
+  head.className = "sec-head"; body.className = "sec-body";
+  [...sec.children].forEach(el => (el.matches(".eyebrow, h2, .lead") ? head : body).appendChild(el));
+  sec.append(head, body);
+});
 })();

@@ -516,6 +516,44 @@ function makeEditor() {
   if (tb) { $("dockTools").appendChild(tb); dispatchEvent(new Event("resize")); }
 }
 
+/* ---- スマホ用の編集画面 ---- */
+const isPhone = matchMedia("(max-width: 720px)");
+// キーボードが出ている分だけ、上のバーと下の道具箱をずらす
+function placeBars() {
+  const vv = window.visualViewport; if (!vv) return;
+  const st = document.documentElement.style;
+  st.setProperty("--kb", Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) + "px");
+  st.setProperty("--vvt", Math.max(0, Math.round(vv.offsetTop)) + "px");
+}
+if (window.visualViewport) ["resize", "scroll"].forEach(ev => visualViewport.addEventListener(ev, placeBars));
+(() => {
+  const bar = $("mbar");
+  // ボタンを押してもキーボードが閉じないように、本文のフォーカスを奪わない
+  bar.addEventListener("mousedown", e => e.preventDefault());
+  const run = (name, payload) => { editor.exec(name, payload); editor.focus(); };
+  const act = {
+    undo: () => histStep(false), redo: () => histStep(true),
+    image: () => $("mImage").click(),
+    h2: () => run("heading", { level: 2 }), h3: () => run("heading", { level: 3 }),
+    bold: () => run("bold"), strike: () => run("strike"), quote: () => run("blockQuote"),
+    ul: () => run("bulletList"), ol: () => run("orderedList"), hr: () => run("hr"),
+    link: () => {
+      const url = (prompt("リンク先の URL を貼ってね") || "").trim(); if (!url) return;
+      run("addLink", { linkUrl: url, linkText: String(getSelection()) || url });
+    },
+    embed: () => document.querySelector(".embed-btn").click(),
+    toc: () => $("tocBtn").click(),
+    view: () => open($("viewBtn").href, "_blank", "noopener"),
+    del: () => $("delBtn").click(),
+  };
+  bar.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b && editor) act[b.dataset.m](); });
+  $("mImage").onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    const url = await imagePipeline(f);
+    if (url) run("addImage", { imageUrl: url, altText: "" });
+  };
+})();
+
 /* ---- カーソル行を常に見える位置に保つ ---- */
 function keepCaretVisible() {
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -528,7 +566,8 @@ function keepCaretVisible() {
       r = n.getBoundingClientRect();
     }
     const vv = window.visualViewport;
-    const bottom = Math.min(document.querySelector(".ebar").getBoundingClientRect().top, vv ? vv.offsetTop + vv.height : innerHeight) - 24;
+    const bar = isPhone.matches ? $("mbar") : document.querySelector(".ebar");
+    const bottom = Math.min(bar.getBoundingClientRect().top, vv ? vv.offsetTop + vv.height : innerHeight) - 24;
     if (r.bottom > bottom) scrollBy({ top: r.bottom - bottom, behavior: "instant" });
   }));
 }
@@ -587,7 +626,7 @@ $("tocList").onclick = (e) => {
   const el = root && root.querySelectorAll("h2, h3")[+a.dataset.i];
   if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.animate([{ background: "rgba(255,200,0,.35)" }, { background: "transparent" }], 1200); }
 };
-addEventListener("pointerdown", (e) => { if (!e.target.closest("#tocPanel,#tocBtn")) $("tocPanel").hidden = true; }, true);
+addEventListener("pointerdown", (e) => { if (!e.target.closest('#tocPanel,#tocBtn,[data-m="toc"]')) $("tocPanel").hidden = true; }, true);
 
 async function openEditor(path) {
   show("vEdit");
@@ -636,6 +675,8 @@ function setState() {
     (lastSaved ? `・${lastSaved.toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })} 保存` : "");
   $("delBtn").hidden = !cur;
   $("viewBtn").hidden = !published;
+  $("mbar").querySelector('[data-m="del"]').hidden = !cur;
+  $("mbar").querySelector('[data-m="view"]').hidden = !published;
   if (published) $("viewBtn").href = postUrl(cur);
   $("draftBtn").textContent = published ? "公開をやめる ▾" : `${MODE_LABEL[mode === "new" ? "draft" : mode]}で保存 ▾`;
   $("pubBtn").textContent = published ? "更新する" : "公開する";

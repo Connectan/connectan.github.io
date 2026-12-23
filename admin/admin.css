@@ -173,3 +173,40 @@ body.editing .admin { padding-bottom: 200px; }
 .colors input[type=color] { width: 34px; height: 28px; border: 1px solid var(--line); border-radius: 8px; padding: 0; background: none; cursor: pointer; }
 .dirty-note { color: #e0973b; font-size: 13px; font-weight: 700; }
 @media (max-width: 640px) { .pitem { flex-wrap: wrap; } .pitem .t { flex-basis: 60%; } }
+
+/* ================= スマホの記事編集画面 ================= */
+.mbar { display: none; }
+@media (max-width: 720px) {
+  body.editing nav.top, body.editing .ball, body.editing footer.foot { display: none; }
+  body.editing .admin { max-width: none; padding: 62px 0 calc(90px + env(safe-area-inset-bottom)); }
+  body.editing #vEdit .sheet { padding: 12px 14px; border: 0; border-radius: 0; box-shadow: none; background: var(--surface);
+    -webkit-backdrop-filter: none; backdrop-filter: none; min-height: 100vh; }
+  body.editing #vEdit .sheet::before { content: none; }
+  /* バーの箱をなくして、操作は上・書式は下に分ける */
+  body.editing #ebar { display: contents; }
+  body.editing #ebar::before, body.editing #ebar::after { content: none; }
+  #dockTools { display: none; }
+  body.editing .ebar-row { position: fixed; z-index: 45; top: var(--vvt, 0px); left: 0; right: 0; gap: 6px; flex-wrap: nowrap;
+    padding: calc(8px + env(safe-area-inset-top)) 10px 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  body.editing .ebar-row .btn { min-height: 40px; padding: 8px 12px; }
+  body.editing #backBtn { font-size: 20px; }
+  body.editing #tocBtn, body.editing #viewBtn, body.editing #delBtn { display: none; }
+  body.editing .mbar { display: flex; position: fixed; z-index: 45; left: 0; right: 0; bottom: var(--kb, 0px); gap: 6px; overflow-x: auto;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .mbar::-webkit-scrollbar { display: none; }
+  .mbar button { flex: none; min-width: 52px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line);
+    background: rgba(127,127,127,.1); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; touch-action: manipulation; }
+  .mbar button:active { background: var(--accent); color: #fff; }
+  .mbar [data-m="del"] { color: #e03b3b; }
+  .mbar [hidden] { display: none; }
+  body.editing .toc-panel { right: 10px; left: 10px; width: auto; bottom: calc(var(--kb, 0px) + 74px); }
+  body.editing #editor .toastui-editor-contents { font-size: 16px !important; }
+  body.editing #editor .toastui-editor-ww-container .toastui-editor-contents { padding: 0 !important; }
+  body.editing #editor .ProseMirror { min-height: 60vh; padding: 8px 0 !important; }
+  body.editing .field input, body.editing .field textarea { font-size: 16px !important; }
+}
+@media (max-width: 720px) {
+  body.editing #editor .toastui-editor-mode-switch { display: none !important; }
+  body.editing .ebar .state b { font-size: 11px; white-space: nowrap; }
+  body.editing .ebar-row .spacer { min-width: 0; }
+}
