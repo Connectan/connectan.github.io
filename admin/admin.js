@@ -74,15 +74,37 @@ function explain(status, msg) {
   if (status === 403 && /not accessible/i.test(msg)) return "トークンに書き込み権限がありません。\nトークン作成画面で Repository access に connectan.github.io を選び、Contents を「Read and write」にしてね。";
   if (status === 403 && /rate limit/i.test(msg)) return "GitHub の回数制限に引っかかりました。少し待ってからもう一度。";
   if (status === 404) return "見つかりません（トークンが connectan.github.io にアクセスできない可能性があります）";
-  if (status === 409 || status === 422) return "他の場所で同時に更新されたみたい。ページを読み込み直してね。";
+  if (status === 409 || status === 422) return `GitHub が保存を受け付けませんでした（${status}: ${msg}）`;
   return `${status} ${msg}`;
 }
 const encPath = (p) => p.split("/").map(encodeURIComponent).join("/");
 const getFile = (path, opts = {}) => gh(`/contents/${encPath(path)}?ref=${BRANCH}`, opts);
+// 書き込みは1つずつ順番に。同時に送ると GitHub が 409 で断る（画像をまとめて入れたときなど）
+let writing = Promise.resolve();
+function write(path, opts) {
+  const run = async () => {
+    for (let i = 0; ; i++) {
+      try { return await gh(`/contents/${encPath(path)}`, opts); }
+      catch (e) { if (e.status !== 409 || i >= 2) throw e; await new Promise(r => setTimeout(r, 900 * (i + 1))); }
+    }
+  };
+  const p = writing.then(run);
+  writing = p.catch(() => {});
+  return p;
+}
+const isConflict = (e) => e.status === 409 || e.status === 422;
 const putFile = (path, content, message, sha, opts = {}) =>
-  gh(`/contents/${encPath(path)}`, { ...opts, method: "PUT", body: { message, content, branch: BRANCH, ...(sha ? { sha } : {}) } });
-const delFile = (path, sha, message) =>
-  gh(`/contents/${encPath(path)}`, { method: "DELETE", body: { message, sha, branch: BRANCH } });
+  write(path, { ...opts, method: "PUT", body: { message, content, branch: BRANCH, ...(sha ? { sha } : {}) } });
+// 削除は、断られたら最新の sha を取り直してもう一度
+async function delFile(path, sha, message) {
+  const del = (x) => write(path, { method: "DELETE", body: { message, sha: x, branch: BRANCH } });
+  try { return await del(sha); }
+  catch (e) {
+    if (!isConflict(e)) throw e;
+    const now = await getFile(path, { allow404: true });
+    return now ? del(now.sha) : null;
+  }
+}
 const b64enc = (str) => toB64(new TextEncoder().encode(str));
 const b64dec = (b) => new TextDecoder().decode(fromB64(b));
 const blobB64 = (blob) => new Promise((res, rej) => {
@@ -676,7 +698,7 @@ async function openEditor(path) {
       ({ meta, body } = parseFM(b64dec(j.content)));
       const name = path.split("/").pop().replace(/\.md$/, "");
       const m = name.match(/^(\d{4}-\d{2}-\d{2})-(.*)$/);
-      cur = { path, sha: j.sha, draft: path.startsWith("_drafts/"), date: m ? m[1] : today(), slug: m ? m[2] : name, hidden: meta.published === false };
+      cur = { path, sha: j.sha, base: b64dec(j.content), draft: path.startsWith("_drafts/"), date: m ? m[1] : today(), slug: m ? m[2] : name, hidden: meta.published === false };
       extraMeta = meta;
       curPick = pickNo(meta.pinned);
     } catch (e) { toast(e.message); location.hash = ""; return; }
@@ -993,9 +1015,20 @@ async function save(mode) {
       const ex = await getFile(path, { allow404: true });
       if (ex) { if (!confirm("同じURLの記事がもうあります。上書きしますか？")) return; sha = ex.sha; }
     }
-    const res = await putFile(path, b64enc(text), `${asDraft ? "下書き" : hidden ? "記事（非公開）" : "記事"}: ${title}`, sha);
+    const put = (x) => putFile(path, b64enc(text), `${asDraft ? "下書き" : hidden ? "記事（非公開）" : "記事"}: ${title}`, x);
+    let res;
+    try { res = await put(sha); }
+    catch (e) {
+      if (!isConflict(e)) throw e;
+      // 持っていた sha が古いだけのことがあるので、最新を取り直して保存し直す
+      const now = await getFile(path, { allow404: true });
+      const remote = now ? b64dec(now.content) : null;
+      const untouched = remote === null || remote === text || (cur && cur.path === path && remote === cur.base);
+      if (!untouched && !confirm("GitHub 側の内容が、この画面で開いたときと違います。今の画面の内容で上書きしますか？")) return;
+      res = await put(now ? now.sha : undefined);
+    }
     if (cur && cur.path !== path) await delFile(cur.path, cur.sha, `移動: ${title}`);
-    cur = { path, sha: res.content.sha, draft: asDraft, date, slug, hidden };
+    cur = { path, sha: res.content.sha, base: text, draft: asDraft, date, slug, hidden };
     clearBackup(oldKey); clearBackup();
     dirty = false; lastSaved = new Date(); setState();
     history.replaceState(null, "", "#edit=" + encodeURIComponent(path));
@@ -1013,7 +1046,7 @@ async function save(mode) {
       }
       U.openModal({ title: "公開しました 🎉", name: title, sub: "1〜2分でサイトに反映されます", url, copy: location.origin + url });
     }
-  } catch (e) { toast("保存できませんでした: " + e.message); }
+  } catch (e) { alert(`保存できませんでした。\n${e.message}\n\n書いた内容は、このブラウザに残っています。`); backupSoon(); }
   finally { busy = false; ["pubBtn", "draftBtn"].forEach(id => $(id).disabled = false); }
 }
 $("pubBtn").onclick = () => save("public");
