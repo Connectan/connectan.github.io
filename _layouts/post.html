@@ -37,6 +37,8 @@
   .gh-card b { font-size: 15px; }
   .gh-card small { margin-top: 2px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
   .prose rt { font-size: .55em; user-select: none; }
+  .prose img.has-cap { margin-bottom: .45em; }
+  .prose .cap { display: block; margin: 0 auto 1.4em; text-align: center; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
   .prose img + em, .prose p > img:only-child + br + em { display: block; text-align: center; font-size: 13px; color: var(--muted); font-style: normal; }
 </style>
 </head>
@@ -196,6 +198,28 @@
     if (!a || !RE_X.test(a.href) || !/—\s*[^\n]*\(@\w+\)/.test(bq.textContent)) return;
     const d = document.createElement("div"); d.innerHTML = embedFor(a.href);
     bq.replaceWith(...d.childNodes);
+  });
+  // 写真の説明：写真のすぐ下の「↑」で始まる行を、小さい中央寄せの説明文にする
+  prose.querySelectorAll("img").forEach(img => {
+    const skip = (n) => { while (n && (n.nodeName === "BR" || (n.nodeType === 3 && !n.data.trim()))) n = n.nextSibling; return n; };
+    let first = skip(img.nextSibling), block = null;
+    if (!first && img.parentElement.tagName === "P") {          // 次の段落に書いてある場合
+      const next = img.parentElement.nextElementSibling;
+      if (next && next.tagName === "P") { block = img.parentElement; first = skip(next.firstChild); }
+    }
+    if (!first || !first.textContent.trim().startsWith("↑")) return;
+    const cap = document.createElement("span"), owner = first.parentElement;
+    cap.className = "cap";
+    for (let n = first; n && n.nodeName !== "BR";) { const next = n.nextSibling; cap.appendChild(n); n = next; }
+    const head = document.createTreeWalker(cap, NodeFilter.SHOW_TEXT).nextNode();
+    if (head) head.data = head.data.replace(/^\s*↑\s*/, "");
+    img.classList.add("has-cap");
+    img.after(cap);
+    if (block) block.style.marginBottom = "0";
+    if (owner !== img.parentElement) {
+      if (owner.firstChild && owner.firstChild.nodeName === "BR") owner.firstChild.remove();
+      if (!owner.textContent.trim() && !owner.querySelector("img, iframe")) owner.remove();
+    }
   });
   if (needX) { const s = document.createElement("script"); s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8"; document.body.appendChild(s); }
 

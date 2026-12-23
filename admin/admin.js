@@ -472,6 +472,9 @@ function makeEditor() {
     if (editor.isWysiwygMode()) editor.exec("addLink", { linkUrl: url, linkText: url });
     else editor.insertText("\n\n" + url + "\n\n");
   };
+  const capBtn = document.createElement("button");
+  capBtn.type = "button"; capBtn.className = "toastui-editor-toolbar-icons embed-btn cap-btn"; capBtn.textContent = "写真の説明";
+  capBtn.onclick = addCaption;
   // note みたいな「大見出し」「小見出し」ボタン
   const hBtn = (label, level, tip) => {
     const b = document.createElement("button");
@@ -492,7 +495,7 @@ function makeEditor() {
     el: $("editor"), height: "auto", minHeight: "60vh", initialEditType: "wysiwyg", previewStyle: "tab",
     language: "ja-JP", theme: isDark() ? "dark" : "default", usageStatistics: false, hideModeSwitch: false,
     placeholder: "本文を書く…  画像はドラッグ＆ドロップ / 貼り付け / 画像ボタンで入れられます",
-    toolbarItems: [[undoItem, redoItem], [hBtn("大見出し", 2, "大見出し（目次に出ます）"), hBtn("小見出し", 3, "小見出し（目次に出ます）"), "heading"], ["bold", "italic", "strike"], ["hr", "quote"], ["ul", "ol"], ["image", "link", "table"],
+    toolbarItems: [[undoItem, redoItem], [hBtn("大見出し", 2, "大見出し（目次に出ます）"), hBtn("小見出し", 3, "小見出し（目次に出ます）"), "heading"], ["bold", "italic", "strike"], ["hr", "quote"], ["ul", "ol"], ["image", { name: "caption", tooltip: "写真の下に説明を入れる", el: capBtn }, "link", "table"],
                    [{ name: "embed", tooltip: "X / YouTube / BiliBili / Spotify を埋め込む", el: embed }], ["code", "codeblock"]],
     hooks: {
       // 貼り付け・画像ボタンから来た画像
@@ -516,6 +519,30 @@ function makeEditor() {
   if (tb) { $("dockTools").appendChild(tb); dispatchEvent(new Event("resize")); }
 }
 
+/* ---- 写真の説明：カーソルより前のいちばん近い写真の下に「↑説明」の行を入れる（直すのも同じボタン） ---- */
+function addCaption() {
+  const v = editor.isWysiwygMode() && pmView();
+  if (!v) { const t = (prompt("写真の説明を入れてね") || "").trim(); if (t) editor.insertText("\n↑" + t + "\n"); return; }
+  const { doc, selection, schema } = v.state;
+  let pos = -1, img = null;
+  doc.descendants((n, p) => { if (n.type.name === "image" && p <= selection.from) { pos = p; img = n; } });
+  if (!img) { toast("先に写真を入れて、写真の下をタップしてから押してね"); return; }
+  const end = pos + img.nodeSize, $end = doc.resolve(end), last = end === $end.end();
+  const at = last ? $end.after() : end + 1;                  // 説明を入れる位置
+  const next = last ? doc.nodeAt(at) : null;
+  const old = next && next.type.name === "paragraph" && next.textContent.startsWith("↑") ? next : null;
+  const text = prompt("写真の説明を入れてね（空にすると消えます）", old ? old.textContent.slice(1) : "");
+  if (text === null) return;
+  const t = text.trim();
+  if (!t && !old) return;
+  const tr = v.state.tr;
+  if (!last) tr.split(end);
+  const para = t ? schema.nodes.paragraph.create(null, schema.text("↑" + t)) : null;
+  if (old) para ? tr.replaceWith(at, at + old.nodeSize, para) : tr.delete(at, at + old.nodeSize);
+  else tr.insert(at, para);
+  v.dispatch(tr.scrollIntoView());
+}
+
 /* ---- スマホ用の編集画面 ---- */
 const isPhone = matchMedia("(max-width: 720px)");
 // キーボードが出ている分だけ、上のバーと下の道具箱をずらす
@@ -533,7 +560,7 @@ if (window.visualViewport) ["resize", "scroll"].forEach(ev => visualViewport.add
   const run = (name, payload) => { editor.exec(name, payload); editor.focus(); };
   const act = {
     undo: () => histStep(false), redo: () => histStep(true),
-    image: () => $("mImage").click(),
+    image: () => $("mImage").click(), caption: () => addCaption(),
     h2: () => run("heading", { level: 2 }), h3: () => run("heading", { level: 3 }),
     bold: () => run("bold"), strike: () => run("strike"), quote: () => run("blockQuote"),
     ul: () => run("bulletList"), ol: () => run("orderedList"), hr: () => run("hr"),
