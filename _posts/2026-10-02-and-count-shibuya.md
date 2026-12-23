@@ -1,7 +1,6 @@
 ---
 title: "2026年10月2日、渋谷「&count」訪問記"
 tags: ["&count"]
-pinned: true
 cover: "/images/2026/11/1795519278313-lrw51f.jpg"
 description: "魔境だろ、ここ。"
 ---

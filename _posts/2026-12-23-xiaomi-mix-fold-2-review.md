@@ -1,5 +1,6 @@
 ---
 title: "Xiaomi MIX Fold 2 レビュー：内折り型スマートフォンの革命児"
+pinned: 3
 tags: ["Xiaomi", "レビュー", "技適なし", "折りたたみスマホ"]
 cover: "/images/2026/12/1797978793259-2rz8ee.jpg"
 description: "買って数ヶ月、HyperOS 3へのアップデートで爆熱の末に壊れた。それでも言いたい。Xiaomi MIX Fold 2は、最高のスマホだった。"
