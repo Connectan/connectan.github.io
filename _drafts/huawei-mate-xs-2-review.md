@@ -1,6 +1,7 @@
 ---
 title: "【究極のロマンと恐怖】Huawei Mate Xs 2は「外折りたたみ」という麻薬である。"
 tags: ["Huawei", "レビュー", "折りたたみスマホ"]
+cover: "/images/2026/12/1797996784698-lfkiu1.jpg"
 description: "シワのない大画面と、常に画面が剥き出しの恐怖。外折りたたみスマホ Huawei Mate Xs 2 の快感と恐怖を解剖する。"
 ---
 
