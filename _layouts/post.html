@@ -199,27 +199,15 @@
     const d = document.createElement("div"); d.innerHTML = embedFor(a.href);
     bq.replaceWith(...d.childNodes);
   });
-  // 写真の説明：写真のすぐ下の「↑」で始まる行を、小さい中央寄せの説明文にする
+  // 写真の説明：写真に付けた説明（alt）を、写真の下に小さく出す。ファイル名のままのものは出さない
   prose.querySelectorAll("img").forEach(img => {
-    const skip = (n) => { while (n && (n.nodeName === "BR" || (n.nodeType === 3 && !n.data.trim()))) n = n.nextSibling; return n; };
-    let first = skip(img.nextSibling), block = null;
-    if (!first && img.parentElement.tagName === "P") {          // 次の段落に書いてある場合
-      const next = img.parentElement.nextElementSibling;
-      if (next && next.tagName === "P") { block = img.parentElement; first = skip(next.firstChild); }
-    }
-    if (!first || !first.textContent.trim().startsWith("↑")) return;
-    const cap = document.createElement("span"), owner = first.parentElement;
-    cap.className = "cap";
-    for (let n = first; n && n.nodeName !== "BR";) { const next = n.nextSibling; cap.appendChild(n); n = next; }
-    const head = document.createTreeWalker(cap, NodeFilter.SHOW_TEXT).nextNode();
-    if (head) head.data = head.data.replace(/^\s*↑\s*/, "");
+    const text = (img.getAttribute("alt") || "").trim();
+    if (!text || /\.(jpe?g|png|gif|webp|heic|heif|avif)$/i.test(text) || /^(image|alt text)$/i.test(text)) return;
+    const cap = document.createElement("span");
+    cap.className = "cap"; cap.textContent = text;
     img.classList.add("has-cap");
     img.after(cap);
-    if (block) block.style.marginBottom = "0";
-    if (owner !== img.parentElement) {
-      if (owner.firstChild && owner.firstChild.nodeName === "BR") owner.firstChild.remove();
-      if (!owner.textContent.trim() && !owner.querySelector("img, iframe")) owner.remove();
-    }
+    if (cap.nextSibling && cap.nextSibling.nodeName === "BR") cap.nextSibling.remove();
   });
   if (needX) { const s = document.createElement("script"); s.src = "https://platform.twitter.com/widgets.js"; s.async = true; s.charset = "utf-8"; document.body.appendChild(s); }
 

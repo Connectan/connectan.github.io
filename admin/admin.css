@@ -210,3 +210,11 @@ body.editing .admin { padding-bottom: 200px; }
   body.editing .ebar .state b { font-size: 11px; white-space: nowrap; }
   body.editing .ebar-row .spacer { min-width: 0; }
 }
+
+/* 写真の下の説明欄 */
+#editor .capbox { display: block; margin: 6px 0; text-align: center; }
+#editor .capbox img { display: block; margin: 0 auto; max-width: 100%; }
+#editor .capbox input { display: block; width: 100%; margin-top: 6px; padding: 6px 10px; border: 0; border-bottom: 1px dashed var(--line); background: none; outline: 0;
+  text-align: center; font: inherit; font-size: 13.5px; color: var(--muted); }
+#editor .capbox input:focus { border-bottom: 1px solid var(--accent); color: var(--text); }
+@media (max-width: 720px) { body.editing #editor .capbox input { font-size: 16px; padding: 10px; } }
