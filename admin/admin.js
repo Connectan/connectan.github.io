@@ -64,7 +64,10 @@ async function ghUrl(url, opts = {}) {
   if (r.status === 404 && opts.allow404) return null;
   if (!r.ok) {
     const j = await r.json().catch(() => ({}));
-    const e = new Error(explain(r.status, j.message || "")); e.status = r.status; throw e;
+    const e = new Error(explain(r.status, j.message || "")); e.status = r.status;
+    e.secret = /secret detected/i.test(j.message || "");   // 本文にキーらしき文字列がある
+    e.kinds = (j.metadata?.secret_scanning?.bypass_placeholders || []).map(x => x.token_type);
+    throw e;
   }
   return r.status === 204 ? null : r.json();
 }
@@ -85,14 +88,24 @@ function write(path, opts) {
   const run = async () => {
     for (let i = 0; ; i++) {
       try { return await gh(`/contents/${encPath(path)}`, opts); }
-      catch (e) { if (e.status !== 409 || i >= 2) throw e; await new Promise(r => setTimeout(r, 900 * (i + 1))); }
+      catch (e) { if (e.status !== 409 || e.secret || i >= 2) throw e; await new Promise(r => setTimeout(r, 900 * (i + 1))); }
     }
   };
   const p = writing.then(run);
   writing = p.catch(() => {});
   return p;
 }
-const isConflict = (e) => e.status === 409 || e.status === 422;
+const isConflict = (e) => (e.status === 409 || e.status === 422) && !e.secret;
+// GitHub に止められそうな「キーやトークンらしき文字列」を探して、行番号と先頭だけ返す
+const SECRET_RE = /(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|(?:AKIA|ASIA)[0-9A-Z]{16}|xox[abprs]-[\w-]{10,}|hf_[A-Za-z0-9]{30,}|[MNO][\w-]{23,27}\.[\w-]{6}\.[\w-]{27,}|discord(?:app)?\.com\/api\/webhooks\/\S+|-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?=[A-Za-z_-]*\d)[A-Za-z0-9_-]{32,}\b)/g;
+function findSecrets(body) {
+  const out = [];
+  body.split("\n").forEach((line, i) => {
+    const clean = line.replace(/\/images\/[\w\/.-]+/g, "");   // 写真の場所は除く
+    for (const m of clean.matchAll(SECRET_RE)) out.push(`本文の${i + 1}行目: ${m[0].slice(0, 12)}…`);
+  });
+  return out.slice(0, 5);
+}
 const putFile = (path, content, message, sha, opts = {}) =>
   write(path, { ...opts, method: "PUT", body: { message, content, branch: BRANCH, ...(sha ? { sha } : {}) } });
 // 削除は、断られたら最新の sha を取り直してもう一度
@@ -1046,7 +1059,16 @@ async function save(mode) {
       }
       U.openModal({ title: "公開しました 🎉", name: title, sub: "1〜2分でサイトに反映されます", url, copy: location.origin + url });
     }
-  } catch (e) { alert(`保存できませんでした。\n${e.message}\n\n書いた内容は、このブラウザに残っています。`); backupSoon(); }
+  } catch (e) {
+    let why = e.message;
+    if (e.secret) {
+      const found = findSecrets(md);
+      why = `本文などに、APIキーやトークンに見える文字列があるため、GitHub が保存を止めました${e.kinds.length ? "（種類: " + e.kinds.join(", ") + "）" : ""}。\n\n`
+        + (found.length ? "怪しい場所:\n" + found.join("\n") : "場所は自動では見つけられませんでした。最後に貼り付けた文章や URL を確認してね。")
+        + "\n\nその部分を消してから保存してね。本物のキーだった場合は、発行元で作り直すのが安全です。";
+    }
+    alert(`保存できませんでした。\n${why}\n\n書いた内容は、このブラウザに残っています。`); backupSoon();
+  }
   finally { busy = false; ["pubBtn", "draftBtn"].forEach(id => $(id).disabled = false); }
 }
 $("pubBtn").onclick = () => save("public");
