@@ -13,7 +13,7 @@
       "Java",
       "File Transfer"
     ],
-    "version": "v1.0",
+    "version": "v1.1",
     "download": "https://github.com/Connectan/MultiShare/releases/latest",
     "downloadLabel": "APK"
   },
@@ -49,7 +49,7 @@
       "Kotlin",
       "Launcher"
     ],
-    "version": "v3.0",
+    "version": "v3.4",
     "download": "https://github.com/Connectan/ClaudeHome/releases/latest",
     "downloadLabel": "APK"
   },
@@ -67,7 +67,7 @@
       "Kotlin",
       "Keyboard"
     ],
-    "version": "v2.1.0",
+    "version": "v2.1.1",
     "download": "https://github.com/Connectan/ClaudeIME/releases/latest",
     "downloadLabel": "APK"
   },
