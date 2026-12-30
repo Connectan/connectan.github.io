@@ -1,5 +1,23 @@
 [
   {
+    "id": "quarantine-cleaner",
+    "name": "QuarantineCleaner（認証スキップ）",
+    "status": "done",
+    "public": true,
+    "date": "2026-12-30",
+    "repo": "https://github.com/Connectan/QuarantineCleaner",
+    "page": "",
+    "desc": "未公証の Mac アプリを開くたびに出る「このまま開く」の手間をなくすアプリ。アプリをドロップすると隔離属性（com.apple.quarantine）を削除します。Gatekeeper 自体は無効にしません。信頼できるアプリにだけ使ってください。",
+    "tags": [
+      "macOS",
+      "Swift",
+      "Gatekeeper"
+    ],
+    "version": "v1.0.0",
+    "download": "https://github.com/Connectan/QuarantineCleaner/releases/latest",
+    "downloadLabel": "ZIP"
+  },
+  {
     "id": "multishare",
     "name": "MultiShare",
     "status": "done",
@@ -31,7 +49,7 @@
       "Kotlin",
       "Nothing"
     ],
-    "version": "v1.3",
+    "version": "v1.4",
     "download": "https://github.com/Connectan/NothingKeyMapper/releases/latest",
     "downloadLabel": "APK"
   },
